@@ -1,0 +1,7 @@
+{
+  "buildOptions": {
+    "paths": {
+      "@support/*": ["support/"]
+    }
+  }
+}

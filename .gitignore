@@ -1,0 +1,14 @@
+# Claude Code project instructions - local guidance, not meant for the shared repo
+CLAUDE.md
+
+# Environment variables and secrets - never commit credentials
+.env
+
+# Installed npm dependencies - reinstalled via package.json, not tracked
+node_modules/
+
+# Compiled/build output - regenerated from source, not tracked
+dist/
+
+# Editor-specific VS Code settings - local to each developer's machine
+.vscode/*

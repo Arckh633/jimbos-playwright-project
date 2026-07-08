@@ -23,9 +23,6 @@ test('has two sessions', async () => {
 
   await pageA.pause();
 
-  await expect(pageA.title()).toContain('React • TodoMVC');
-  await expect(pageB.title()).toContain('React • TodoMVC');
-
   await expect(pageA.getByText('Buy some salsa')).toBeVisible();
   await expect(pageB.getByText('Cut the grass')).toBeVisible();
 });

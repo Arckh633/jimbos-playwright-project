@@ -12,3 +12,9 @@ dist/
 
 # Editor-specific VS Code settings - local to each developer's machine
 .vscode/*
+
+# Logs and test results - not tracked
+playwright-report/
+
+# Test results - not tracked
+test-results/

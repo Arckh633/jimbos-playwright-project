@@ -24,5 +24,12 @@ test('has two sessions', async () => {
   await pageA.pause();
 
   await expect(pageA.getByText('Buy some salsa')).toBeVisible();
+  await expect(pageA.getByText('Cut the grass')).toHaveCount(0);
+
   await expect(pageB.getByText('Cut the grass')).toBeVisible();
+  await expect(pageA.getByText('Buy some salsa')).toHaveCount(0);
+
+  await contextA.close();
+  await contextB.close();
+  await browser.close();
 });

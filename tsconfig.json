@@ -1,7 +1,13 @@
 {
-  "buildOptions": {
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@support/*": ["support/"]
+      "@support/*": ["./support/*"]
     }
   }
 }

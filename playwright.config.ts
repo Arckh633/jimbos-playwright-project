@@ -24,18 +24,20 @@ export default defineConfig({
     // Viewport used for all pages in the context.
     viewport: { width: 1280, height: 720 },
   },
-  testDir: './tests/e2e-tests',
+  testDir: './tests/**/*.spec.ts',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
+  outputsDir: 'test-results/',
+  /* Directory for test artifacts such as screenshots, videos, traces, etc. */
+  reporter: 'html',
+  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
 
   expect: {
     // Maximum time expect() should wait for the condition to be met.

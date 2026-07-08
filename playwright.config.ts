@@ -24,13 +24,13 @@ export default defineConfig({
     // Viewport used for all pages in the context.
     viewport: { width: 1280, height: 720 },
   },
-  testDir: './tests/**/*.spec.ts',
+  testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  outputsDir: 'test-results/',
+  outputDir: '.test-results/',
   /* Directory for test artifacts such as screenshots, videos, traces, etc. */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */

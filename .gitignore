@@ -17,4 +17,4 @@ dist/
 playwright-report/
 
 # Test results - not tracked
-test-results/
+.test-results/

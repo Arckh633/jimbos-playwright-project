@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "commonjs",
+    "types": ["node"],
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -9,5 +10,7 @@
     "paths": {
       "@support/*": ["./support/*"]
     }
-  }
+  },
+  "include": ["**/*.spec.ts", "**/*.ts", "support/**/*.feature.ts"],
+  "exclude": ["node_modules", "dist"]
 }

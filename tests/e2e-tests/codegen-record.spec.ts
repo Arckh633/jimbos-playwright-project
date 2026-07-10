@@ -11,9 +11,10 @@ test('Download Visual Studio Code for macOS via Playwright docs site', async ({ 
   await expect(page).toHaveURL(/getting-started-vscode/i);
 
   // Navigate to the Visual Studio homepage in new tab and assert popup event
-  const page1Promise = page.waitForEvent('popup');
   const visualStudioHomepageLink = page.getByRole('link', { name: 'Visual Studio Code' });
+  await visualStudioHomepageLink.scrollIntoViewIfNeeded();
   await expect(visualStudioHomepageLink).toBeVisible();
+  const page1Promise = page.waitForEvent('popup');
   await visualStudioHomepageLink.click();
   const page2 = await page1Promise;
 

@@ -1,6 +1,6 @@
 import { devices, expect, test } from '@playwright/test';
 
-// Define an iPhone 13 device configuration using Playwright's built-in devices
+//  Define an iPhone 13 device configuration using Playwright's built-in devices
 const iPhone = devices['iPhone 13'];
 
 test('Desktop Viewport', async ({ page }) => {
@@ -10,7 +10,7 @@ test('Desktop Viewport', async ({ page }) => {
   await expect(page).toHaveTitle(/TodoMVC/);
 });
 
-// Test for iPhone 13 emulation
+//  Test for iPhone 13 emulation
 test.use({ ...iPhone });
 
 test('Mobile Viewport - iPhone 13', async ({ page }) => {

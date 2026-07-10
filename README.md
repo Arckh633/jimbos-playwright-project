@@ -1,6 +1,6 @@
 # Jimbo's Playwright Project
 
-End-to-end test automation built with [Playwright](https://playwright.dev/) and TypeScript. This is a pure test-automation repo — no application source code, just specs, page objects, and shared helpers.
+End-to-end test automation built with [Playwright](https://playwright.dev/) and TypeScript. This is a pure test-automation repo, no application source code, just specs, page objects, and shared helpers.
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ npx eslint .            # lint
 npx prettier --write .  # format
 ```
 
-> There are no `npm run` scripts defined yet — everything runs via `npx` directly.
+> There are no `npm run` scripts defined yet. Everything runs via `npx` directly.
 
 ## Project structure
 
@@ -61,17 +61,17 @@ npx prettier --write .  # format
 
 ## Configuration notes
 
-- **Browsers** — tests run against Chromium, Firefox, and WebKit (configured in `playwright.config.ts`).
-- **Reporter** — HTML reporter; open it with `npx playwright show-report`.
-- **Auth state** — `playwright.config.ts` references `storageState: 'state.json'` for auth persistence. This file is **not committed**; generate it via a login flow before running tests that need authentication.
-- **Path alias** — import shared helpers via `@support/*` (defined in `tsconfig.json`).
+- **Browsers** - tests run against Chromium, Firefox, and WebKit (configured in `playwright.config.ts`).
+- **Reporter** - HTML reporter; open it with `npx playwright show-report`.
+- **Auth state** - `playwright.config.ts` references `storageState: 'state.json'` for auth persistence. This file is **not committed**; generate it via a login flow before running tests that need authentication.
+- **Path alias** - import shared helpers via `@support/*` (defined in `tsconfig.json`).
 
 ## Linting & formatting setup
 
 - **ESLint** handles code quality only (`typescript-eslint`), with `eslint-config-prettier` last in the config to disable any formatting rules.
 - **Prettier** handles all formatting (single quotes, semicolons, print width 100).
 - **`jiti`** is a required devDependency — ESLint needs it to load the `.mts` config file.
-- **No React plugin** — `eslint-plugin-react` only supports up to ESLint 9.7; this repo is on ESLint 10 and doesn't need it.
+- **No React plugin** - `eslint-plugin-react` only supports up to ESLint 9.7; this repo is on ESLint 10 and doesn't need it.
 
 ## License
 

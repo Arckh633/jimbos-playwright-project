@@ -14,14 +14,10 @@ test('has two sessions', async () => {
     pageB.goto('https://demo.playwright.dev/todomvc'),
   ]);
 
-  await pageA.pause();
-
   await pageA.getByPlaceholder('What needs to be done?').fill('Buy some salsa');
   await pageA.keyboard.press('Enter');
   await pageB.getByPlaceholder('What needs to be done?').fill('Cut the grass');
   await pageB.keyboard.press('Enter');
-
-  await pageA.pause();
 
   await expect(pageA.getByText('Buy some salsa')).toBeVisible();
   await expect(pageA.getByText('Cut the grass')).toHaveCount(0);

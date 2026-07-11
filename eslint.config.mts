@@ -11,6 +11,7 @@ export default defineConfig([
   {
     rules: {
       'spaced-comment': ['error', 'always'],
+      '@typescript-eslint/explicit-function-return-type': 'error',
     },
   },
   tseslint.configs.recommended,

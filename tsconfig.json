@@ -3,12 +3,16 @@
     "target": "ES2022",
     "module": "commonjs",
     "types": ["node"],
-    "strict": true,
+    "strict": true, // the big one — turns on all strict checks
+    "noImplicitAny": true, // (included in strict) yells if a type is silently `any`
+    "noUnusedLocals": true, // flags variables you declare but never use
+    "noUnusedParameters": true, // flags parameters you never use
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@support/*": ["./support/*"]
+      "@fixtures/*": ["./fixtures/*"],
+      "@pages/*": ["./pages/*"]
     }
   },
   "include": ["**/*.spec.ts", "**/*.ts", "support/**/*.feature.ts"],

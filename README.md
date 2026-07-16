@@ -28,43 +28,42 @@ npx playwright install
 ### Running tests
 
 ```bash
-npx playwright test                     # run all tests across all browsers
-npx playwright test --project=chromium  # run against a single browser
-npx playwright test --ui                # run tests in the Playwright UI runner
-npx playwright test --headed            # run with a visible browser window
-npx playwright show-report              # open the HTML report from the last run
+npm test                     # run all tests across all browsers
+npm run report               # open the HTML report from the last run
+npx test --project=chromium  # run against a single browser
+npx test --ui                # run tests in the Playwright UI runner
+npx test --headed            # run with a visible browser window
 ```
 
 ### Linting & formatting
 
 ```bash
-npx eslint .            # lint
-npx prettier --write .  # format
+npm run lint    # eslint .
+npm run format  # prettier --write .
 ```
-
-> There are no `npm run` scripts defined yet. Everything runs via `npx` directly.
 
 ## Project structure
 
 ```
 ├── tests/                  # Playwright test specs (*.spec.ts)
 │   └── e2e-tests/          # Test flows organised by site/feature
-├── support/                # Shared helpers & utilities (aliased as @support/*)
-│   ├── commands.ts         # Reusable commands
-│   ├── index.ts            # Barrel exports
-│   └── page-object-model/  # Page Object Model classes
+├── fixtures/               # Custom test fixtures (aliased as @fixtures/*)
+│   └── base.ts             # Extends Playwright's base test with page-object fixtures
+├── pages/                  # Page Object Model classes (aliased as @pages/*)
+│   └── todo-page.ts        # Page object for the TodoMVC demo app
+├── support/                # Shared helpers & utilities
 ├── playwright.config.ts    # Playwright config (browsers, reporter, timeouts)
 ├── eslint.config.mts       # ESLint flat config (typescript-eslint + prettier)
 ├── .prettierrc.json        # Prettier config
-└── tsconfig.json           # TS config — sets the @support/* path alias
+└── tsconfig.json           # TS config — strict mode + path aliases
 ```
 
 ## Configuration notes
 
 - **Browsers** - tests run against Chromium, Firefox, and WebKit (configured in `playwright.config.ts`).
 - **Reporter** - HTML reporter; open it with `npx playwright show-report`.
-- **Auth state** - `playwright.config.ts` references `storageState: 'state.json'` for auth persistence. This file is **not committed**; generate it via a login flow before running tests that need authentication.
-- **Path alias** - import shared helpers via `@support/*` (defined in `tsconfig.json`).
+- **Fixtures** - `fixtures/base.ts` extends Playwright's base `test` with page-object fixtures (e.g. `todoPage`); specs import `test`/`expect` from `@fixtures/base` instead of `@playwright/test`.
+- **Path aliases** - `@fixtures/*` and `@pages/*` (defined in `tsconfig.json`).
 
 ## Linting & formatting setup
 
@@ -75,4 +74,4 @@ npx prettier --write .  # format
 
 ## License
 
-ISC
+[MIT](LICENSE)

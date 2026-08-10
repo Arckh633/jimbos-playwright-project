@@ -1,20 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+dotenv.config();
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
   use: {
-    // Base URL to use in actions like `await page.goto('/')`.
-    baseURL: 'https://www.youtube.com',
     // Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer
     trace: 'on-first-retry',
     // Take a screenshot when the test fails.
@@ -57,18 +50,34 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    /* API tests need no browser, so they run once in their own project rather than
+       three times across chromium/firefox/webkit. */
+    {
+      name: 'api',
+      testDir: './tests/api-tests',
+      use: {
+        // All requests we send go to this API endpoint.
+        baseURL: 'https://api.github.com',
+        // No global Accept/Authorization headers. Each API test sets its own so that
+        // authentication tests can genuinely send a missing or invalid token.
+      },
+    },
+
     {
       name: 'chromium',
+      testDir: './tests/e2e-tests',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testDir: './tests/e2e-tests',
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testDir: './tests/e2e-tests',
       use: { ...devices['Desktop Safari'] },
     },
 

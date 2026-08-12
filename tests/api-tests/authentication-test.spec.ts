@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const ISSUES_PATH = `/repos/${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}/issues`;
+const ISSUES_PATH = `/repos/Arckh633/jimbos-playwright-project/issues`;
 
 const adminHeaders = {
   Authorization: `Bearer ${process.env.ADMIN_API_TOKEN}`,

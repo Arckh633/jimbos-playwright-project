@@ -1,7 +1,7 @@
 import { chromium, expect, test } from '@playwright/test';
 
 test('has two sessions', async () => {
-  const browser = await chromium.launch({ headless: false });
+  const browser = await chromium.launch();
 
   const contextA = await browser.newContext();
   const contextB = await browser.newContext();

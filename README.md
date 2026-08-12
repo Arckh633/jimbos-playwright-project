@@ -1,5 +1,7 @@
 # Jimbo's Playwright Project
 
+[![Playwright Tests](https://github.com/Arckh633/jimbos-playwright-project/actions/workflows/playwright.yml/badge.svg)](https://github.com/Arckh633/jimbos-playwright-project/actions/workflows/playwright.yml)
+
 End-to-end test automation built with [Playwright](https://playwright.dev/) and TypeScript. This is a pure test-automation repo, no application source code, just specs, page objects, and shared helpers.
 
 <img width="1490" height="478" alt="image" src="https://github.com/user-attachments/assets/6a4e2be6-907e-4f45-b674-100236ddc12e" />
@@ -25,6 +27,22 @@ Then install the Playwright browsers (Chromium, Firefox, WebKit):
 npx playwright install
 ```
 
+### Environment variables
+
+The API test suite (`tests/api-tests/`) authenticates against the GitHub API and needs two tokens supplied as environment variables:
+
+- `ADMIN_API_TOKEN`
+- `READ_ONLY_API_TOKEN`
+
+Create a `.env` file in the project root (already git-ignored) with both values:
+
+```
+ADMIN_API_TOKEN=your_token_here
+READ_ONLY_API_TOKEN=your_token_here
+```
+
+`playwright.config.ts` loads this automatically via `dotenv`. In CI, these are supplied as environment secrets instead (see `.github/workflows/playwright.yml`).
+
 ## Usage
 
 ### Running tests
@@ -32,9 +50,9 @@ npx playwright install
 ```bash
 npm test                     # run all tests across all browsers
 npm run report               # open the HTML report from the last run
-npx test --project=chromium  # run against a single browser
-npx test --ui                # run tests in the Playwright UI runner
-npx test --headed            # run with a visible browser window
+npx playwright test --project=chromium  # run against a single browser
+npx playwright test --ui                # run tests in the Playwright UI runner
+npx playwright test --headed            # run with a visible browser window
 ```
 
 ### Linting & formatting
@@ -48,12 +66,13 @@ npm run format  # prettier --write .
 
 ```
 ├── tests/                  # Playwright test specs (*.spec.ts)
-│   └── e2e-tests/          # Test flows organised by site/feature
+│   ├── e2e-tests/          # Browser-based test flows organised by site/feature
+│   └── api-tests/          # API tests (run once, no browser — see the `api` project below)
 ├── fixtures/               # Custom test fixtures (aliased as @fixtures/*)
 │   └── base.ts             # Extends Playwright's base test with page-object fixtures
 ├── pages/                  # Page Object Model classes (aliased as @pages/*)
 │   └── todo-page.ts        # Page object for the TodoMVC demo app
-├── support/                # Shared helpers & utilities
+├── support/                # Shared helpers & utilities (currently placeholder files)
 ├── playwright.config.ts    # Playwright config (browsers, reporter, timeouts)
 ├── eslint.config.mts       # ESLint flat config (typescript-eslint + prettier)
 ├── .prettierrc.json        # Prettier config

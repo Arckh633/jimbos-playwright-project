@@ -4,7 +4,8 @@
 
 End-to-end test automation built with [Playwright](https://playwright.dev/) and TypeScript. This is a pure test-automation repo, no application source code, just specs, page objects, and shared helpers.
 
-<img width="1490" height="478" alt="image" src="https://github.com/user-attachments/assets/6a4e2be6-907e-4f45-b674-100236ddc12e" />
+Playwright Tests successfully running in the pipeline:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/70b62a74-d260-48fd-a816-2a064f9c4844" />
 
 ## Prerequisites
 
